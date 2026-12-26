@@ -15,6 +15,7 @@ S = json.load(open(O + "split.json"))
 B = json.load(open(O + "lp.json"))
 X = json.load(open(O + "extra.json"))
 RB = json.load(open(O + "robust.json"))
+RD = json.load(open(O + "robustness.json"))
 
 plt.rcParams.update({"font.family": "serif", "font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
 
@@ -124,18 +125,20 @@ open(O + "tab_guar.tex", "w").write(
 open(O + "tab_sectors.tex", "w").write(
     "\\multicolumn{8}{l}{\\textit{1999--2014}} \\\\\n" + rows([
         ("Insurers", S["pre_ic_f3_s"], "mp"), ("Investment funds", S["pre_if_f3_s"], "mp"),
-        ("Banks", S["pre_bk_f3_s"], "mp")]) +
+        ("Banks", S["pre_bk_f3_s"], "mp"), ("Pension funds", S["pre_pf_f3_s"], "mp")]) +
     "\n\\midrule\n\\multicolumn{8}{l}{\\textit{2015--2025}} \\\\\n" + rows([
         ("Insurers", S["post_ic_f3_s"], "mp"), ("Investment funds", S["post_if_f3_s"], "mp"),
-        ("Banks", S["post_bk_f3_s"], "mp")]))
+        ("Banks", S["post_bk_f3_s"], "mp"), ("Pension funds", S["post_pf_f3_s"], "mp")]))
 open(O + "tab_robust.tex", "w").write(rows([
     ("Baseline, 2015--2025", S["post_ic_f3_s"], "mp"),
-    ("Excluding 2022--2023", X["post_ex2223_ic_f3_s"], "mp"),
-    ("Solvency II period, 2016--2025", X["s2_ic_f3_s"], "mp"),
+    ("Excluding shocks of 2022--2023", RD["excluding 2022-2023"], "mp"),
+    ("Including shocks of 2015", RD["including 2015"], "mp"),
+    ("\\quad long-term securities", RD["including 2015, long-term"], "mp"),
+    ("Shocks from 2017 only", RD["from 2017"], "mp"),
     ("Tightening shocks only", X["post_tight_ic_f3_s"], "mp"),
     ("Easing shocks only", X["post_ease_ic_f3_s"], "mp"),
     ("Full sample, median-rotation shock", RB["median_ic_f3_s"], "mp"),
-    ("Full sample, excluding 2020", RB["nocovid_ic_f3_s"], "mp"),
+    ("Full sample, excluding shocks of 2020", RD["full sample, excluding 2020"], "mp"),
     ("Full sample, seven largest markets", RB["big_ic_f3_s"], "mp"),
     ("Non-euro EU countries, 2015--2025", X["noneu_post_ic_f3_s"], "mp")]))
 open(O + "tab_break.tex", "w").write(rows([

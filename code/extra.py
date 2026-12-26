@@ -6,18 +6,13 @@ ea = P["ea"] == 1
 post = ea & (P["date"] >= "2015-01-01")
 pre = ea & (P["date"] <= "2014-12-31")
 R = {}
-for y in ["ic_f3_s", "ic_f3l_s", "ic_f52_s", "ic_f6_s", "ic_f2_s", "if_f3_s", "bk_f3_s"]:
+for y in ["ic_f3_s", "ic_f3l_s", "ic_f52_s", "ic_f6_s", "ic_f2_s", "if_f3_s", "bk_f3_s", "pf_f3_s"]:
     for nm, sm in [("post", post), ("pre", pre)]:
         R[f"{nm}_{y}"] = panel_lp(P, y + "_w", sample=sm)
 for y in ["ic_f3_s", "ic_f6_s", "ic_f52_s"]:
     R[f"postint_{y}"] = panel_lp(P, y + "_w", sample=post, inter="guar_share", timefe=True)
 json.dump(R, open(O + "split.json", "w"), indent=1)
 X = {}
-ex = post & ~P["date"].between("2022-01-01", "2023-12-31")
-s2 = ea & (P["date"] >= "2016-01-01")
-for y in ["ic_f3_s", "ic_f6_s"]:
-    X[f"post_ex2223_{y}"] = panel_lp(P, y + "_w", sample=ex)
-    X[f"s2_{y}"] = panel_lp(P, y + "_w", sample=s2)
 Q = P.copy()
 Q["post"] = (Q["date"] >= "2015-01-01").astype(float)
 for y in ["ic_f3_s", "ic_f6_s"]:

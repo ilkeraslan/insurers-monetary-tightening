@@ -22,8 +22,7 @@ for y in ["ic_f3_s"]:
 # sample splits
 pre = ea & (P["date"] <= "2014-12-31")
 post = ea & (P["date"] >= "2015-01-01")
-nocovid = ea & ~P["date"].between("2020-01-01", "2020-12-31")
-for nm, sm in [("pre2015", pre), ("post2015", post), ("nocovid", nocovid)]:
+for nm, sm in [("pre2015", pre), ("post2015", post)]:
     R[f"{nm}_ic_f3_s"] = panel_lp(P, "ic_f3_s_w", sample=sm)
 # unwinsorised
 R["raw_w_ic_f3_s"] = panel_lp(P, "ic_f3_s", sample=ea)

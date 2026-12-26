@@ -11,6 +11,7 @@ license: MIT
 repository-code: "https://github.com/ilkeraslan/insurers-monetary-tightening"
 keywords:
   - life insurance
+  - household saving
   - monetary policy transmission
   - surrender risk
   - non-bank financial intermediation
@@ -28,5 +29,5 @@ preferred-citation:
   institution:
     name: "Kalaidos University of Applied Sciences"
   year: 2026
-  month: 11
+  month: 12
   url: "https://ilkeraslan.github.io/papers/monetary-tightening-and-insurers-bond-sales.html"
